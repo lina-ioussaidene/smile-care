@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Cabinet Dentaire</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="Gemini_Generated_Image_b9sno9b9sno9b9sn.png" type="image/png">
+    <style>
+        :root {
+            --primary-blue: #0A6C7C;
+            --primary-green: #2AB7A9;
+            --light-mint: #D4F1F4;
+            --gradient-primary: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+            --gradient-light: linear-gradient(135deg, #E6F7F6 0%, #F0F9FF 100%);
+            --gradient-card: linear-gradient(135deg, #FFFFFF 0%, #F8FDFF 100%);
+            --text-dark: #1A3A47;
+            --text-medium: #4A6A76;
+            --text-light: #6B8A94;
+            --shadow-soft: 0 10px 30px rgba(10, 108, 124, 0.08);
+            --shadow-medium: 0 15px 40px rgba(10, 108, 124, 0.12);
+            --border-radius: 24px;
+            --border-radius-small: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background: var(--gradient-light);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            box-shadow: var(--shadow-medium);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        #counter {
+            text-align: center;
+            color: var(--text-medium);
+            margin-bottom: 1rem;
+        }
+
+        .table {
+            border-radius: var(--border-radius-small);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .table th {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: var(--light-mint);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-green);
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-mint);
+            transform: translateY(-3px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            border-radius: var(--border-radius-small);
+        }
+
+        .pagination .page-item.active .page-link {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+        }
+
+        .pagination .page-link {
+            border-radius: var(--border-radius-small);
+            color: var(--primary-blue);
+        }
+
+        .pagination .page-link:hover {
+            background: var(--light-mint);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard Admin</h1>
+        <button id="logout" class="btn btn-secondary mb-3">Déconnexion</button>
+        <h2>Liste des Rendez-vous</h2>
+        <p id="counter"></p>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="appointments-table"></tbody>
+        </table>
+        <nav>
+            <ul class="pagination justify-content-center" id="pagination"></ul>
+        </nav>
+    </div>
+</body>
+</html>
